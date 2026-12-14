@@ -66,9 +66,9 @@ footer a{color:inherit}
 
 <section class="wrap" id="stage">
   <div class="sticky">
-    <canvas id="c" role="img" aria-label="Illustrative exploded view of five modules for a conceptual ultrasonic speaker; not a product CAD model"></canvas>
+    <canvas id="c" role="img" aria-label="Illustrative enclosure that opens to reveal five conceptual ultrasonic speaker modules"></canvas>
     <div class="ov">
-      <div class="hero" id="hero"><h1>Sound<span>Directions</span></h1><p>A separate ultrasonic concept. Scroll to explore the modules.</p><p class="note">Illustrative only: no product CAD, dimensions, or confirmed specifications were supplied.</p></div>
+      <div class="hero" id="hero"><h1>Sound<span>Directions</span></h1><p>A separate ultrasonic concept. Scroll to open the enclosure and reveal its modules.</p><p class="note">Illustrative only: no product CAD, dimensions, or confirmed specifications were supplied.</p></div>
       <div id="labels"></div>
       <div id="panel" aria-live="polite"><small id="pIdx"></small><h3 id="pTitle"></h3><p id="pText"></p></div>
     </div>
@@ -150,30 +150,46 @@ renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmic
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
 const key=new THREE.DirectionalLight(0xffc08a,1.4);key.position.set(-3,2,-3);scene.add(key);
-const cam=new THREE.PerspectiveCamera(30,1,.1,100),rig=new THREE.Group();scene.add(rig);
+const cam=new THREE.PerspectiveCamera(30,1,.1,100),rig=new THREE.Group();rig.position.y=.65;scene.add(rig);
 
 const mat=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
 const box=(w,h,d,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return o};
+function textTexture(text){
+  const c=document.createElement("canvas");c.width=512;c.height=128;
+  const g=c.getContext("2d");g.fillStyle="#f5f5f5";g.font="44px Sora,system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(text,256,64);
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;
+}
 function placeholder(){
-  const alu=mat(0xf5f5f5,.9,.35),dark=mat(0x161616,.6,.45),sig=mat(0xff6a00,.2,.3),P=[];
+  const alu=mat(0xf5f5f5,.9,.35),dark=mat(0x161616,.6,.45),black=new THREE.MeshBasicMaterial({color:0x030303,toneMapped:false}),sig=mat(0xff6a00,.2,.3),board=mat(0x287a52,.1,.7),P=[];
   let g=new THREE.Group();
-  g.add(box(1.35,1.35,.07,dark));
+  g.add(box(1.35,1.35,.07,black));
+  const mark=new THREE.Mesh(new THREE.PlaneGeometry(.58,.145),new THREE.MeshBasicMaterial({map:textTexture("soundcloud"),transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+  mark.position.set(0,.59,.05);g.add(mark);
   for(let row=-2.5;row<=2.5;row++)for(let col=-2.5;col<=2.5;col++){
     const emitter=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.09,16),alu);
     emitter.rotation.x=Math.PI/2;emitter.position.set(col*.19,row*.19,.09);g.add(emitter);
   }
-  P.push(g);
+  g.position.z=.42;P.push(g);
   g=new THREE.Group();g.add(box(1.05,.85,.06,dark),box(.28,.34,.08,sig,0,0,.06));
   [-.35,0,.35].forEach(x=>g.add(box(.12,.25,.06,alu,x,.25,.06)));
-  [-.32,.05,.32].forEach(x=>g.add(box(.18,.1,.06,sig,x,-.25,.06)));P.push(g);
+  [-.32,.05,.32].forEach(x=>g.add(box(.18,.1,.06,sig,x,-.25,.06)));g.position.z=.14;P.push(g);
   g=new THREE.Group();g.add(box(1.05,.85,.08,dark),box(.8,.18,.08,sig,0,-.32,.08));
-  for(let i=-3;i<=3;i++)g.add(box(.08,.68,.22,alu,i*.14,.05,-.08));P.push(g);
+  for(let i=-3;i<=3;i++)g.add(box(.08,.68,.22,alu,i*.14,.05,-.08));g.position.z=-.14;P.push(g);
   g=new THREE.Group();g.add(box(1,.72,.34,dark),box(.36,.25,.1,sig,0,0,.23));
-  [-.36,.36].forEach(x=>g.add(box(.14,.14,.08,alu,x,-.1,.23)));P.push(g);
-  g=new THREE.Group();g.add(box(1.32,1.12,.06,dark),box(1.08,.88,.035,alu,0,0,-.05));
-  g.add(box(1.38,.08,.26,dark,0,.56,0),box(1.38,.08,.26,dark,0,-.56,0),box(.08,1.04,.26,dark,.65,0,0),box(.08,1.04,.26,dark,-.65,0,0));
-  [-.58,.58].forEach(x=>[-.48,.48].forEach(y=>{const post=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.12,12),sig);post.rotation.x=Math.PI/2;post.position.set(x,y,.12);g.add(post)}));P.push(g);
-  [.3,.15,0,-.15,-.3].forEach((z,i)=>{P[i].position.z=z;rig.add(P[i])});
+  [-.36,.36].forEach(x=>g.add(box(.14,.14,.08,alu,x,-.1,.23)));g.position.z=-.42;P.push(g);
+  g=new THREE.Group();
+  g.add(box(1.8,1.8,.08,black,0,0,-.86));
+  g.add(box(.08,1.72,1.72,black,-.86,0,0),box(.08,1.72,1.72,black,.86,0,0));
+  g.add(box(1.72,.08,1.72,black,0,-.86,0),box(1.72,.08,1.72,black,0,.86,0));
+  g.add(box(.9,.64,.035,board,0,0,-.7));
+  [-.38,.38].forEach(x=>[-.25,.25].forEach(y=>{const post=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.1,12),alu);post.rotation.x=Math.PI/2;post.position.set(x,y,-.63);g.add(post)}));
+  const lidPivot=new THREE.Group();lidPivot.position.set(0,.82,.82);g.add(lidPivot);
+  const lid=new THREE.Group();lid.position.y=-.82;lidPivot.add(lid);
+  lid.add(box(1.72,1.72,.07,black),box(1.4,.035,.02,sig,0,.56,.05));
+  [-.74,.74].forEach(x=>[-.74,.74].forEach(y=>{const screw=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.03,16),alu);screw.rotation.x=Math.PI/2;screw.position.set(x,y,.05);lid.add(screw)}));
+  [-.48,.48].forEach(x=>{const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.28,12),alu);hinge.rotation.z=Math.PI/2;hinge.position.set(x,.82,.8);g.add(hinge)});
+  g.userData.lidPivot=lidPivot;P.push(g);
+  P.forEach(part=>rig.add(part));
   return{parts:P,unit:1};
 }
 
@@ -205,7 +221,11 @@ function frame(now){
   cur.e+=(sm(.12,.34,p)-cur.e)*k;
   cur.yaw+=((-.35-sm(0,.34,p)*.75)-cur.yaw)*k;
   rig.rotation.y=cur.yaw+(reduce?0:Math.sin(now/2600)*.03);
-  comps.forEach((c,i)=>{c.o.position.copy(c.base);c.o.position.z=c.base.z-(i-(N-1)/2)*GAP*cur.e*c.unit});
+  comps.forEach((c,i)=>{
+    c.o.position.copy(c.base);
+    if(i<N-1)c.o.position.z=c.base.z-(i-(N-2)/2)*GAP*cur.e*c.unit;
+    else if(c.o.userData.lidPivot)c.o.userData.lidPivot.rotation.x=1.8*cur.e;
+  });
   rig.updateMatrixWorld(true);
   // camera: wide shot, or fly in to the active component
   const dist=Math.max(7.2,4.6/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect));
