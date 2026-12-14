@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SoundDirections — sound, aimed</title>
-<meta name="claude:search" content="SoundDirections, an immersive scroll-driven product page for directional speakers. A 3D speaker takes itself apart as you scroll or click, showing each component in an exploded view, followed by an interactive beam-width demo. Dark audio-engineering look with an orange accent.">
+<meta name="claude:search" content="SoundDirections, an interactive concept for an ultrasonic parametric speaker. A five-module 3D illustration and supplied reference images explore an array, audio modulation and preamp, amplifier, power supply, and enclosure. Separate from existing CrystalVox planar-magnetic products, with an interactive beam-width demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
@@ -24,6 +24,7 @@ nav div{display:flex;gap:1.4rem;font-size:.9rem}nav a{color:var(--fg);text-decor
 .hero h1{font-size:clamp(2.2rem,9vw,8rem);line-height:.9;font-weight:800;letter-spacing:-.05em}
 .hero h1 span{color:var(--sig)}
 .hero p{margin-top:1rem;color:var(--mut);max-width:34ch}
+.hero .note{font-size:.8rem;margin-top:.6rem;max-width:48ch}
 #panel{position:absolute;left:6vw;bottom:calc(7vh + env(safe-area-inset-bottom,0px));max-width:min(26rem,88vw);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 #panel.on{opacity:1;transform:none}
 #panel small{color:var(--sig);letter-spacing:.12em}
@@ -31,9 +32,10 @@ nav div{display:flex;gap:1.4rem;font-size:.9rem}nav a{color:var(--fg);text-decor
 #panel p{color:var(--mut)}
 .lbl{position:absolute;left:0;top:0;font:inherit;font-size:.8rem;color:var(--fg);background:rgba(11,13,16,.72);backdrop-filter:blur(6px);border:1px solid var(--sig);padding:.35rem .75rem;border-radius:2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .35s,background .3s,color .3s;white-space:nowrap}
 .lbl.show{opacity:1;pointer-events:auto}.lbl.on{background:var(--sig);color:#111;font-weight:600}
-.blk{padding:14vh 6vw;max-width:76rem;margin:auto}
+.blk{padding:14vh 6vw;max-width:76rem;margin:auto;scroll-margin-top:4.5rem}
 .two{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center}
 @media(max-width:760px){.two{grid-template-columns:1fr;gap:2rem}}
+@media(max-width:520px){nav b{font-size:.86rem}nav div{gap:.6rem;font-size:.72rem}}
 h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1;letter-spacing:-.03em;font-weight:800;max-width:16ch}
 .eyebrow{color:var(--sig);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
 .blk p.lead{color:var(--mut);margin-top:1.2rem;max-width:44ch}
@@ -46,6 +48,12 @@ input[type=range]{width:100%;accent-color:var(--sig);margin-top:.8rem}
 .card h3{font-size:1.1rem;margin-bottom:.6rem}.card p{color:var(--mut);font-size:.95rem}
 .uses{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
 .uses span{border:1px solid #2c353b;border-radius:2rem;padding:.45rem .9rem;font-size:.9rem;color:var(--mut)}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-top:2.5rem}
+.ref-card{background:var(--panel);border:1px solid #232a30;border-radius:1rem;padding:1rem}
+.ref-card img{display:block;width:100%;height:17rem;object-fit:contain;background:#fff;border-radius:.5rem}
+.ref-card figcaption{padding:.9rem .25rem .25rem;color:var(--mut);font-size:.9rem}
+.ref-card strong{display:block;color:var(--fg);margin-bottom:.35rem}
+.note{color:var(--mut);font-size:.85rem;margin-top:1.5rem}
 .btn{display:inline-block;margin:1.6rem .7rem 0 0;padding:1rem 1.4rem;border-radius:.7rem;background:var(--sig);color:#111;font-weight:800;text-decoration:none}
 .btn.ghost{background:none;color:var(--fg);border:1px solid #3a454c}
 footer{padding:3rem 6vw calc(3rem + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:.85rem;border-top:1px solid #1c2227}
@@ -54,17 +62,29 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-<nav><b>Sound<span>Directions</span></b><div><a href="#beam">Beam</a><a href="#why">Why</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Sound<span>Directions</span></b><div><a href="#beam">Beam</a><a href="#concept">Concept</a><a href="#why">Why</a><a href="#contact">Contact</a></div></nav>
 
 <section class="wrap" id="stage">
   <div class="sticky">
-    <canvas id="c" role="img" aria-label="3D speaker that separates into its components as you scroll"></canvas>
+    <canvas id="c" role="img" aria-label="Illustrative exploded view of five modules for a conceptual ultrasonic speaker; not a product CAD model"></canvas>
     <div class="ov">
-      <div class="hero" id="hero"><h1>Sound<span>Directions</span></h1><p>Sound, aimed. Scroll to take it apart.</p></div>
+      <div class="hero" id="hero"><h1>Sound<span>Directions</span></h1><p>A separate ultrasonic concept. Scroll to explore the modules.</p><p class="note">Illustrative only: no product CAD, dimensions, or confirmed specifications were supplied.</p></div>
       <div id="labels"></div>
       <div id="panel" aria-live="polite"><small id="pIdx"></small><h3 id="pTitle"></h3><p id="pText"></p></div>
     </div>
   </div>
+</section>
+
+<section class="blk" id="concept">
+  <p class="eyebrow">Ultrasonic parametric concept</p>
+  <h2>Five modules, one illustrative architecture.</h2>
+  <p class="lead">The exploded view is a conceptual arrangement based on the supplied component list, separate from the existing CrystalVox planar-magnetic products described below. It is not a product-specific model or validated design.</p>
+  <div class="ref-grid">
+    <figure class="ref-card"><img src="assets/ultrasonic-array-reference.png" alt="User-supplied image of multiple ultrasonic transducer arrays" loading="lazy"><figcaption><strong>Transducer array reference</strong>Visual reference for a multi-emitter array; not a confirmed final product assembly.</figcaption></figure>
+    <figure class="ref-card"><img src="assets/audio-preamp-reference.png" alt="User-supplied preamplifier circuit illustration" loading="lazy"><figcaption><strong>Audio modulation and preamp reference</strong>User-supplied visual reference only; not a validated schematic or final product circuit.</figcaption></figure>
+    <figure class="ref-card"><img src="assets/pcb-reference.png" alt="User-supplied example image of a populated printed circuit board" loading="lazy"><figcaption><strong>PCB reference</strong>Illustrative board image only; it does not depict a confirmed product PCB.</figcaption></figure>
+  </div>
+  <p class="note">No reference images were supplied for the amplifier, power supply, or enclosure and mounting hardware; those 3D forms are generic illustrations.</p>
 </section>
 
 <section class="blk" id="beam">
@@ -89,8 +109,9 @@ footer a{color:inherit}
 </section>
 
 <section class="blk" id="why">
-  <p class="eyebrow">Why it works</p>
+  <p class="eyebrow">Existing CrystalVox products · planar magnetic</p>
   <h2>Built for clarity, aimed with precision.</h2>
+  <p class="lead">The product descriptions below refer to the existing planar-magnetic range, not the separate ultrasonic concept above.</p>
   <div class="grid3">
     <div class="card"><h3>Speech clarity, engineered</h3><p>Tuned to the 300 Hz–3.4 kHz range where human speech lives, with no bass reinforcement to blur voices.</p></div>
     <div class="card"><h3>Zero-bleed directional sound</h3><p>Tightly controlled beam patterns and minimal off-axis output keep announcements and stories inside their zone.</p></div>
@@ -109,16 +130,14 @@ footer a{color:inherit}
 
 <script type="module">
 import * as THREE from "three";
-import {GLTFLoader} from "https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/loaders/GLTFLoader.js";
 import {RoomEnvironment} from "https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/environments/RoomEnvironment.js";
 
-// Edit the names and descriptions here (front to back). Extra components get a default text.
 const COMPONENTS=[
-  ["Component 1","Description of component 1 goes here."],
-  ["Component 2","Description of component 2 goes here."],
-  ["Component 3","Description of component 3 goes here."],
-  ["Component 4","Description of component 4 goes here."],
-  ["Component 5","Description of component 5 goes here."]
+  ["Ultrasonic array","Dozens of emitters form the array. 40 kHz is an example, not a confirmed specification for a finished device."],
+  ["Audio modulation + preamp","The audio signal is modulated for the ultrasonic array and prepared by a preamplifier; the supplied image is a reference, not a validated circuit."],
+  ["Amplifier","The amplifier drives the array. Its topology and output rating have not been specified."],
+  ["Power supply","Example supply range: 18–30 V. The final supply and operating requirements have not been specified."],
+  ["Enclosure, PCB + mounts","The enclosure, circuit board, and mounting hardware support the assembly. No final enclosure or PCB layout was supplied."]
 ];
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
 const sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
@@ -135,28 +154,27 @@ const cam=new THREE.PerspectiveCamera(30,1,.1,100),rig=new THREE.Group();scene.a
 
 const mat=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
 const box=(w,h,d,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return o};
-function dots(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");g.fillStyle="#1a1e23";g.fillRect(0,0,256,256);g.fillStyle="#6b757a";
-  for(let y=8;y<256;y+=16)for(let x=(y/16%2)*8+8;x<256;x+=16){g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,5);t.encoding=THREE.sRGBEncoding;return t}
-
-// Placeholder speaker (5 generic parts) used until assets/speaker.glb exists
 function placeholder(){
   const alu=mat(0xf5f5f5,.9,.35),dark=mat(0x161616,.6,.45),sig=mat(0xff6a00,.2,.3),P=[];
-  let g=new THREE.Group();g.add(box(1.2,2,.05,new THREE.MeshStandardMaterial({map:dots(),metalness:.7,roughness:.5})));P.push(g);
-  g=new THREE.Group();g.add(box(1,1.8,.02,sig),box(1.12,1.92,.015,dark,0,0,-.012));P.push(g);
-  g=new THREE.Group();for(let i=-2;i<=2;i++)g.add(box(.07,1.75,.08,dark,i*.2,0,0));g.add(box(1.1,1.8,.03,alu,0,0,-.06));P.push(g);
-  g=new THREE.Group();g.add(box(1.2,2,.03,alu,0,0,-.13),box(1.2,.04,.3,alu,0,.98,0),box(1.2,.04,.3,alu,0,-.98,0),box(.04,2,.3,alu,.58,0,0),box(.04,2,.3,alu,-.58,0,0));P.push(g);
-  g=new THREE.Group();g.add(box(1.2,2,.05,dark));const cn=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.14,24),alu);cn.rotation.x=Math.PI/2;cn.position.set(0,-.7,-.08);g.add(cn);P.push(g);
-  [.3,.22,.1,-.04,-.27].forEach((z,i)=>{P[i].position.z=z;rig.add(P[i])});
+  let g=new THREE.Group();
+  g.add(box(1.35,1.35,.07,dark));
+  for(let row=-2.5;row<=2.5;row++)for(let col=-2.5;col<=2.5;col++){
+    const emitter=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.09,16),alu);
+    emitter.rotation.x=Math.PI/2;emitter.position.set(col*.19,row*.19,.09);g.add(emitter);
+  }
+  P.push(g);
+  g=new THREE.Group();g.add(box(1.05,.85,.06,dark),box(.28,.34,.08,sig,0,0,.06));
+  [-.35,0,.35].forEach(x=>g.add(box(.12,.25,.06,alu,x,.25,.06)));
+  [-.32,.05,.32].forEach(x=>g.add(box(.18,.1,.06,sig,x,-.25,.06)));P.push(g);
+  g=new THREE.Group();g.add(box(1.05,.85,.08,dark),box(.8,.18,.08,sig,0,-.32,.08));
+  for(let i=-3;i<=3;i++)g.add(box(.08,.68,.22,alu,i*.14,.05,-.08));P.push(g);
+  g=new THREE.Group();g.add(box(1,.72,.34,dark),box(.36,.25,.1,sig,0,0,.23));
+  [-.36,.36].forEach(x=>g.add(box(.14,.14,.08,alu,x,-.1,.23)));P.push(g);
+  g=new THREE.Group();g.add(box(1.32,1.12,.06,dark),box(1.08,.88,.035,alu,0,0,-.05));
+  g.add(box(1.38,.08,.26,dark,0,.56,0),box(1.38,.08,.26,dark,0,-.56,0),box(.08,1.04,.26,dark,.65,0,0),box(.08,1.04,.26,dark,-.65,0,0));
+  [-.58,.58].forEach(x=>[-.48,.48].forEach(y=>{const post=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.12,12),sig);post.rotation.x=Math.PI/2;post.position.set(x,y,.12);g.add(post)}));P.push(g);
+  [.3,.15,0,-.15,-.3].forEach((z,i)=>{P[i].position.z=z;rig.add(P[i])});
   return{parts:P,unit:1};
-}
-// Real model: meshes/groups named component_1, component_2 ... (otherwise its top-level children, in order)
-function fromModel(g){
-  const m=g.scene,b=new THREE.Box3().setFromObject(m),s=2.4/Math.max(...b.getSize(new THREE.Vector3()).toArray());
-  m.scale.setScalar(s);b.setFromObject(m);m.position.sub(b.getCenter(new THREE.Vector3()));
-  let P=[];m.traverse(o=>{const k=/^component[\s_.-]*(\d+)/i.exec(o.name);if(k)P[+k[1]-1]=o});
-  P=P.filter(Boolean);if(!P.length)P=[...m.children];
-  rig.add(m);return{parts:P,unit:1/s};
 }
 
 // ---------- components, labels, panel ----------
@@ -219,7 +237,7 @@ function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener("resize",resize);resize();
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&ready&&!raf)raf=requestAnimationFrame(frame)}).observe(wrap);
-new GLTFLoader().load("assets/speaker.glb",g=>start(fromModel(g)),undefined,()=>start(placeholder()));
+start(placeholder());
 
 // ---------- beam-width demo ----------
 const rng=$("bw"),cone=$("cone"),pts=[...document.querySelectorAll("#beamsvg .l")];
